@@ -34,7 +34,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--canneberge); }
+/* Le papier cadeau étoilé est posé sur <html>, pour que la photo puisse se glisser entre lui et la page. */
+html {
+  background-color: var(--canneberge);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%238f2140'%3E%3Cpath d='M16 7l1.9 5.6L23.5 14.5l-5.6 1.9L16 22l-1.9-5.6L8.5 14.5l5.6-1.9z'/%3E%3Cpath d='M47 40l1.2 3.3 3.3 1.2-3.3 1.2L47 49l-1.2-3.3-3.3-1.2 3.3-1.2z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
 
 body {
   margin: 0;
@@ -43,11 +48,39 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--encre);
-  background-color: var(--canneberge);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%238f2140'%3E%3Cpath d='M16 7l1.9 5.6L23.5 14.5l-5.6 1.9L16 22l-1.9-5.6L8.5 14.5l5.6-1.9z'/%3E%3Cpath d='M47 40l1.2 3.3 3.3 1.2-3.3 1.2L47 49l-1.2-3.3-3.3-1.2 3.3-1.2z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 64px 64px;
   -webkit-font-smoothing: antialiased;
 }
+
+/* La photo des lutins : teintée canneberge, elle s'efface vers le bas dans le papier étoilé.
+   Photo de Brigitta Schneiter sur Unsplash (licence Unsplash, usage libre). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(94, 12, 34, .74) 0%, rgba(110, 18, 42, .5) 38%, rgba(126, 22, 49, .58) 72%),
+    url("https://images.unsplash.com/photo-1512209840695-c9b154d2a2aa?w=1920&q=70&auto=format&fit=crop") center 30% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 95%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 95%);
+}
+
+@media (max-width: 40rem) {
+  body::before {
+    background:
+      linear-gradient(180deg, rgba(94, 12, 34, .74) 0%, rgba(110, 18, 42, .5) 38%, rgba(126, 22, 49, .58) 72%),
+      url("https://images.unsplash.com/photo-1512209840695-c9b154d2a2aa?w=1100&q=65&auto=format&fit=crop") center 30% / cover no-repeat;
+  }
+}
+
+.credit {
+  margin: 2.5rem 0 0;
+  font-size: .8125rem;
+  color: var(--clair-sur-rouge);
+  opacity: .85;
+}
+.credit a { color: inherit; text-underline-offset: 2px; }
 
 .page {
   max-width: 36rem;
@@ -57,7 +90,7 @@ body {
 
 /* ---------- En-tête (sur le papier rouge) ---------- */
 
-.entete { color: var(--papier); margin-bottom: 1.75rem; }
+.entete { color: var(--papier); margin-bottom: 1.75rem; text-shadow: 0 1px 12px rgba(60, 0, 15, .45); }
 
 .titre {
   margin: 0 0 .75rem;
