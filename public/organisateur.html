@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#7e1631">
+  <title>Secret Santa : les liens secrets</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/organisateur.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="entete">
+      <p class="surtitre" id="evenement"></p>
+      <h1 class="titre">Le tirage est fait</h1>
+      <p class="chapo">Envoyez à chacun son lien secret par WhatsApp, SMS ou e-mail. Vous participez aussi ? N'ouvrez que le vôtre.</p>
+    </header>
+
+    <p class="chargement" id="chargement">Chargement…</p>
+
+    <section class="feuille" id="contenu" hidden>
+      <div class="bloc">
+        <div class="cle-orga">
+          <p><strong>Gardez ce lien organisateur</strong> pour revenir ici et voir qui a déjà ouvert son lien.</p>
+          <div class="ligne">
+            <input class="champ" id="lien-orga" readonly aria-label="Lien organisateur">
+            <button class="bouton bouton-petit" id="copier-orga" type="button">Copier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloc">
+        <h2>Les liens secrets</h2>
+        <p class="aide">Chaque lien est personnel : il révèle à qui la personne offre un cadeau.</p>
+        <ul class="liste-participants" id="participants"></ul>
+        <div class="pied-idees">
+          <button class="bouton-lien" id="actualiser" type="button">Actualiser le suivi</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="feuille" id="probleme" hidden>
+      <h2>Lien introuvable</h2>
+      <p class="aide" id="probleme-texte"></p>
+      <a class="bouton" href="/">Créer un Secret Santa</a>
+    </section>
+  </main>
+</body>
+</html>

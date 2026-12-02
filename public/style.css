@@ -1,0 +1,361 @@
+/* ============================================================
+   Secret Santa — papier cadeau canneberge, étiquettes écrites à la main
+   ============================================================ */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("/fonts/bricolage.woff2") format("woff2-variations"),
+       url("/fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --canneberge: #7e1631;   /* le papier cadeau */
+  --motif: #8f2140;        /* les étoiles imprimées dessus */
+  --papier: #fffcf5;       /* les étiquettes et la feuille */
+  --encre: #1d2742;        /* l'encre bleu nuit */
+  --encre-douce: #565e75;
+  --trait: #e4dac8;
+  --ficelle: #e3b24f;      /* la ficelle dorée */
+  --sapin: #1e6a4e;
+  --alerte: #a3142b;
+  --clair-sur-rouge: #f7e6df;
+  --texte: "Bricolage", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --main: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--canneberge); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--texte);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--encre);
+  background-color: var(--canneberge);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%238f2140'%3E%3Cpath d='M16 7l1.9 5.6L23.5 14.5l-5.6 1.9L16 22l-1.9-5.6L8.5 14.5l5.6-1.9z'/%3E%3Cpath d='M47 40l1.2 3.3 3.3 1.2-3.3 1.2L47 49l-1.2-3.3-3.3-1.2 3.3-1.2z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ---------- En-tête (sur le papier rouge) ---------- */
+
+.entete { color: var(--papier); margin-bottom: 1.75rem; }
+
+.titre {
+  margin: 0 0 .75rem;
+  font-weight: 800;
+  font-stretch: 76%;
+  font-size: clamp(2.9rem, 11vw, 4.4rem);
+  line-height: .92;
+  letter-spacing: -.01em;
+}
+
+.chapo { margin: 0; max-width: 31rem; font-size: 1.125rem; color: var(--clair-sur-rouge); }
+
+.surtitre { margin: 0 0 .35rem; font-weight: 600; color: var(--clair-sur-rouge); }
+
+.salut {
+  margin: 0;
+  font-family: var(--main);
+  font-weight: 600;
+  font-size: clamp(3rem, 13vw, 4.25rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- La feuille de papier ---------- */
+
+.feuille {
+  background: var(--papier);
+  border-radius: 6px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 18px 40px -18px rgba(35, 0, 10, .6);
+}
+.feuille + .feuille { margin-top: 1.25rem; }
+
+/* Les blocs d'une même feuille sont séparés par une ligne pointillée, comme une perforation. */
+.bloc + .bloc {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 2px dashed var(--trait);
+}
+
+h2 {
+  margin: 0 0 .3rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-stretch: 84%;
+  line-height: 1.15;
+}
+
+.aide { margin: 0 0 1rem; color: var(--encre-douce); font-size: .9688rem; }
+
+.nom-ecrit { font-family: var(--main); font-weight: 600; font-size: 1.15em; }
+
+/* ---------- Champs ---------- */
+
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+
+.champ {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1.5px solid var(--trait);
+  border-radius: 6px;
+  padding: .65rem .8rem;
+}
+.champ::placeholder { color: #9a9fae; }
+.champ:hover { border-color: #cbbfa8; }
+.champ:focus { border-color: var(--encre); }
+.champ-nom { font-family: var(--main); font-size: 1.6rem; line-height: 1.1; padding: .35rem .8rem; }
+.champ-nom::placeholder { font-family: var(--texte); font-size: 1rem; }
+select.champ { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d2742' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right .8rem center; padding-right: 2.2rem; }
+
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.entete :focus-visible { outline-color: var(--ficelle); }
+
+.ligne { display: flex; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  padding: .75rem 1.35rem;
+  cursor: pointer;
+  background: var(--encre);
+  color: var(--papier);
+}
+.bouton:hover { background: #2c3962; }
+.bouton:disabled { opacity: .6; cursor: progress; }
+
+.bouton-tirage {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 1.2rem;
+  background: var(--canneberge);
+}
+.bouton-tirage:hover { background: #962040; }
+
+.bouton-ajout {
+  background: transparent;
+  color: var(--encre);
+  border: 1.5px dashed var(--encre-douce);
+}
+.bouton-ajout:hover { background: #f4eee2; }
+
+.bouton-petit {
+  padding: .45rem .95rem;
+  font-size: .9375rem;
+  background: transparent;
+  color: var(--encre);
+  border-color: var(--encre);
+}
+.bouton-petit:hover { background: var(--encre); color: var(--papier); }
+
+.bouton-icone {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--encre-douce);
+  border-radius: 50%;
+}
+.bouton-icone:hover { background: #f1e9db; color: var(--alerte); }
+
+.bouton-lien {
+  font: inherit;
+  font-size: .9375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.bouton-lien:hover { color: var(--alerte); }
+
+/* ---------- Exclusions ---------- */
+
+.choix-exclusion { display: grid; grid-template-columns: 1fr auto 1fr; gap: .5rem; align-items: center; }
+.choix-exclusion .et { color: var(--encre-douce); }
+.choix-exclusion .bouton { grid-column: 1 / -1; justify-self: start; }
+
+.liste-exclusions { list-style: none; margin: 1rem 0 0; padding: 0; }
+.liste-exclusions li {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--trait);
+}
+.liste-exclusions li:last-child { border-bottom: 0; }
+
+/* ---------- Messages ---------- */
+
+.message-erreur {
+  margin: 1rem 0 0;
+  padding: .75rem 1rem;
+  background: #fbe9ec;
+  color: var(--alerte);
+  border-left: 4px solid var(--alerte);
+  border-radius: 0;
+  font-weight: 550;
+}
+.message-erreur:empty { display: none; }
+
+.statut-enregistrement { margin: 0; font-weight: 600; color: var(--sapin); min-height: 1.5em; }
+
+.vide { color: var(--encre-douce); font-style: italic; margin: 0; }
+
+/* ---------- Page organisateur ---------- */
+
+.liste-participants { list-style: none; margin: 0; padding: 0; }
+.liste-participants li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .5rem 1rem; padding: .85rem 0; border-bottom: 1px solid var(--trait);
+}
+.liste-participants li:last-child { border-bottom: 0; }
+.liste-participants .nom-ecrit { font-size: 1.85rem; line-height: 1; display: block; }
+.etat { font-size: .875rem; color: var(--encre-douce); }
+.etat-ok { color: var(--sapin); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.cle-orga { background: #fff5dc; border: 1.5px dashed var(--ficelle); border-radius: 6px; padding: 1rem 1.1rem; }
+.cle-orga p { margin: 0 0 .6rem; font-size: .9688rem; }
+.cle-orga .ligne { margin: 0; }
+.cle-orga .champ { font-size: .875rem; }
+
+.anciens { margin-top: 1.25rem; color: var(--clair-sur-rouge); font-size: .9688rem; }
+.anciens a { color: var(--papier); }
+
+/* ---------- L'étiquette à retourner (page participant) ---------- */
+
+.scene {
+  perspective: 1100px;
+  height: 12.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.etiquette {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.25, .8, .25, 1);
+}
+.etiquette.retournee { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--papier);
+  /* La forme d'une étiquette cadeau : coins coupés à gauche */
+  clip-path: polygon(0 24%, 15% 0, 100% 0, 100% 100%, 15% 100%, 0 76%);
+  padding: 1.25rem 1.5rem 1.25rem calc(15% + 1.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: .8rem;
+}
+.face-arriere { transform: rotateY(180deg); }
+
+/* Le trou de l'étiquette et sa ficelle */
+.face::before {
+  content: "";
+  position: absolute;
+  left: 6.5%;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--canneberge);
+  box-shadow: 0 0 0 4px #f1e6cf;
+}
+.ficelle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15%;
+  height: 50%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.etiquette-texte { margin: 0; font-size: 1.0625rem; max-width: 20rem; }
+.etiquette-intro { margin: 0; font-weight: 600; color: var(--encre-douce); }
+.etiquette-nom {
+  margin: 0;
+  font-family: var(--main);
+  font-weight: 600;
+  font-size: clamp(3rem, 13vw, 4.4rem);
+  line-height: .95;
+  color: var(--canneberge);
+  overflow-wrap: anywhere;
+}
+.etiquette-nom:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .etiquette { transition: none; }
+}
+
+/* ---------- Idées cadeaux ---------- */
+
+.idees-cible { margin: 0; padding-left: 1.2rem; }
+.idees-cible li { margin-bottom: .55rem; }
+.idees-cible li::marker { color: var(--canneberge); }
+.idees-cible a { color: var(--encre); text-underline-offset: 3px; font-size: .9375rem; }
+
+.idee-ligne {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem;
+  gap: .4rem .5rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+.idee-ligne .champ-lien { grid-column: 1; font-size: .9375rem; padding: .5rem .8rem; }
+.idee-ligne .bouton-icone { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+
+.pied-idees { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1rem; }
+
+.chargement { color: var(--clair-sur-rouge); font-size: 1.125rem; }
+
+@media (max-width: 30rem) {
+  .page { padding-top: 1.75rem; }
+  .feuille { padding: 1.4rem 1.1rem; }
+  .scene { height: 11.5rem; }
+  .choix-exclusion { grid-template-columns: 1fr; }
+  .choix-exclusion .et { display: none; }
+}

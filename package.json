@@ -1,0 +1,13 @@
+{
+  "name": "secret-santa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Petit Secret Santa : tirage au sort, liens secrets et listes d'idées cadeaux",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

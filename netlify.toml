@@ -1,0 +1,27 @@
+# Configuration Netlify : rien à régler dans l'interface, tout est ici.
+
+[build]
+  publish = "public"          # le dossier des pages web
+
+[functions]
+  directory = "netlify/functions"   # le mini-serveur (/api/...)
+  node_bundler = "esbuild"
+
+# Liens courts : /p/CLE → page participant, /o/CLE → page organisateur
+[[redirects]]
+  from = "/p/*"
+  to = "/participant.html"
+  status = 200
+
+[[redirects]]
+  from = "/o/*"
+  to = "/organisateur.html"
+  status = 200
+
+# Les liens secrets ne doivent pas fuiter vers d'autres sites, ni être indexés.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"

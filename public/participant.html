@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#7e1631">
+  <title>Secret Santa : ton étiquette</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/participant.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="entete">
+      <p class="surtitre" id="evenement">Secret Santa</p>
+      <h1 class="salut" id="salut">Bonjour !</h1>
+    </header>
+
+    <p class="chargement" id="chargement">Chargement…</p>
+
+    <div id="contenu" hidden>
+      <div class="scene">
+        <div class="etiquette" id="etiquette">
+          <div class="face face-avant" id="face-avant">
+            <svg class="ficelle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M43 100 C 34 66, 82 48, 72 0" fill="none" stroke="#e3b24f" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="etiquette-texte">Ton étiquette est prête. Retourne-la quand personne ne regarde.</p>
+            <button class="bouton" id="retourner" type="button">Retourner l'étiquette</button>
+          </div>
+          <div class="face face-arriere" id="face-arriere" aria-hidden="true">
+            <svg class="ficelle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M43 100 C 34 66, 82 48, 72 0" fill="none" stroke="#e3b24f" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="etiquette-intro">Tu offres un cadeau à</p>
+            <p class="etiquette-nom" id="nom-cible" tabindex="-1"></p>
+          </div>
+        </div>
+      </div>
+
+      <section class="feuille" id="section-cible" hidden>
+        <h2>Les idées de <span class="nom-ecrit" id="nom-cible-idees"></span></h2>
+        <div id="idees-cible"></div>
+      </section>
+
+      <section class="feuille">
+        <h2>Mes idées cadeaux</h2>
+        <p class="aide">La personne qui t'a tiré au sort verra cette liste. Tu peux la modifier jusqu'à l'échange des cadeaux.</p>
+        <div id="mes-idees"></div>
+        <div class="pied-idees">
+          <button class="bouton bouton-ajout" id="ajouter-idee" type="button">+ Ajouter une idée</button>
+          <button class="bouton" id="enregistrer" type="button">Enregistrer mes idées</button>
+        </div>
+        <p class="statut-enregistrement" id="statut" aria-live="polite"></p>
+        <p class="message-erreur" id="erreur" role="alert"></p>
+      </section>
+    </div>
+
+    <section class="feuille" id="probleme" hidden>
+      <h2>Lien introuvable</h2>
+      <p class="aide" id="probleme-texte"></p>
+    </section>
+  </main>
+</body>
+</html>

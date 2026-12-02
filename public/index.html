@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#7e1631">
+  <title>Secret Santa : organiser le tirage</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/creer.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="entete">
+      <h1 class="titre">Secret Santa</h1>
+      <p class="chapo">Écrivez les prénoms, lancez le tirage, puis envoyez à chacun son lien secret. Personne ne voit qui a tiré qui, pas même vous.</p>
+    </header>
+
+    <form class="feuille" id="formulaire" novalidate>
+      <div class="bloc">
+        <label for="nom-evenement">Nom de l'événement</label>
+        <input class="champ" id="nom-evenement" maxlength="80" placeholder="Noël 2026 chez Mamie" autocomplete="off">
+      </div>
+
+      <div class="bloc">
+        <h2>Qui participe ?</h2>
+        <p class="aide">Au moins 3 personnes. Appuyez sur Entrée pour passer au prénom suivant.</p>
+        <div id="participants"></div>
+        <button type="button" class="bouton bouton-ajout" id="ajouter-participant">+ Ajouter une personne</button>
+      </div>
+
+      <div class="bloc">
+        <h2>Qui ne doit pas se tirer ?</h2>
+        <p class="aide">Facultatif. Par exemple les couples, qui s'offrent déjà un cadeau. L'exclusion vaut dans les deux sens.</p>
+        <div class="choix-exclusion">
+          <select class="champ" id="exclusion-a" aria-label="Première personne"></select>
+          <span class="et">et</span>
+          <select class="champ" id="exclusion-b" aria-label="Deuxième personne"></select>
+          <button type="button" class="bouton bouton-petit" id="ajouter-exclusion">Ajouter cette exclusion</button>
+        </div>
+        <ul class="liste-exclusions" id="exclusions"></ul>
+      </div>
+
+      <div class="bloc">
+        <button type="submit" class="bouton bouton-tirage" id="lancer">Lancer le tirage</button>
+        <p class="message-erreur" id="erreur" role="alert"></p>
+      </div>
+    </form>
+
+    <nav class="anciens" id="anciens" aria-label="Vos Secret Santa" hidden></nav>
+  </main>
+</body>
+</html>
